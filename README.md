@@ -173,3 +173,10 @@ build artifacts.
 
 **p0sixninja**
 * SHAtter
+
+## LLM usage
+
+<!--AI_USAGE_DISCLOSED-->
+Anthropic's Claude Code using the models Claude Sonnet 5, Claude Opus 5, Claude Opus 4.8, and Claude Opus 5.5 and
+OpenAI's Codex using the models Claude Fable 5, Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5, and Claude Sonnet 5.5
+were used to accelerate the iteration of this project.

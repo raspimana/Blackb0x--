@@ -3,6 +3,8 @@ default_stages: [pre-commit]
 # (Git LFS) that must never be rewritten. misc/apt/*.gpg.key are third-party
 # armored keys, kept byte-for-byte as exported.
 exclude: '^(LICENSE\.md|debcache/.*|misc/apt/[^/]+\.gpg\.key)$'
+# The commit-msg stage is installed for ai-usage-disclosure.
+default_install_hook_types: [pre-commit, commit-msg]
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c  # frozen: v6.0.0
@@ -27,3 +29,9 @@ repos:
         entry: '\b(TODO|FIXME)\b(?!\(#\d+\))'
         exclude_types: [markdown]
         exclude: '^\.pre-commit-config\.yaml$'
+  # README.md's disclosure of LLM use, checked at the commit-msg stage so that
+  # the commit being made counts.
+  - repo: https://github.com/regulad/pre-commit-hooks
+    rev: 83c4096bab50ff8a30ba19959f888e1ace0119b3  # frozen: v0.4.1
+    hooks:
+      - id: ai-usage-disclosure
