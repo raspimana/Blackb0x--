@@ -14,10 +14,6 @@ on:
   push:
   pull_request:
   workflow_dispatch:
-  schedule:
-    # 23rd of every month. Monthly also stays clear of GitHub disabling
-    # scheduled workflows in repos with no activity for 60 days.
-    - cron: "0 5 23 * *"
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -638,7 +634,15 @@ jobs:
           # synthetic root, apt correctly complains it cannot find a packaging
           # system. --version still prints, which is all this asserts.
           ./build/apt-tools/apt-get --version 2>/dev/null | grep -q 'darwin-arm'
-
+     
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: build/
+          # Longer than the monthly refresh, so a failed scheduled run still
+          # leaves the previous set downloadable.
+          retention-days: 90
+          if-no-files-found: error
   # Runs on every push, plus the monthly schedule and manual dispatch. Needs
   # root, Theos and the network, which is exactly the set of requirements this
   # job exists to keep off end users' machines.
