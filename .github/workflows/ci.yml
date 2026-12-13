@@ -23,7 +23,7 @@ jobs:
   # Every push. Cheap: no root, no Theos, no network beyond the submodules.
   build:
     name: Build and test
-    runs-on: macos-15-intel
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
         with:
