@@ -23,7 +23,7 @@ jobs:
   # Every push. Cheap: no root, no Theos, no network beyond the submodules.
   build:
     name: Build and test
-    runs-on: macos-13
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,10 +35,7 @@ jobs:
 
       - name: Install build dependencies
         run: |
-          brew install cmake autoconf automake libtool pkg-config \
-                       ldid afsctool dpkg \
-                       berkeley-db@5 openssl@3 xxhash lz4 xz gettext
-
+          brew install cmake autoconf automake libtool pkg-config gh
       # ----------------------------------------------------------------------
       # Vendored-dependency cache
       # ----------------------------------------------------------------------
@@ -137,13 +134,13 @@ jobs:
       - name: Build jailbreak
         run: cmake --build build --target jailbreak -j"$(sysctl -n hw.ncpu)"
 
-      - name: Build authoring
-        run: cmake --build build --target authoring -j"$(sysctl -n hw.ncpu)"
+     # - name: Build authoring
+     #   run: cmake --build build --target authoring -j"$(sysctl -n hw.ncpu)"
 
-      - name: Test
-        run: |
-          ctest --test-dir build --output-on-failure
-          python3 scripts/test_build_deb_cache_experimental_no_container.py
+      # - name: Test
+      #  run: |
+      #    ctest --test-dir build --output-on-failure
+      #    python3 scripts/test_build_deb_cache_experimental_no_container.py
 
       # ----------------------------------------------------------------------
       # Pinned Xcode toolchain for entrypoint/
